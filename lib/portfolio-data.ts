@@ -87,7 +87,7 @@ export const education: EducationEntry[] = [
     institution: 'K.K. Wagh Institute of Engineering Education and Research',
     period: 'August 2025 – June 2028',
     status: 'Pursuing',
-    highlight: { label: 'LinkedIn-listed SGPA', value: '8.9' },
+    highlight: { label: 'SGPA', value: '8.45' },
     activities: [
       'Health & Sports Co-Chair at Yi KKWIEER',
       'Competed in District Zonal Athletics',
@@ -99,7 +99,7 @@ export const education: EducationEntry[] = [
     institution: 'Guru Gobind Singh Polytechnic College, Nashik',
     period: 'September 2022 – May 2025',
     status: 'Completed',
-    highlight: { label: 'Final aggregate', value: '91.41%' },
+    highlight: { label: 'Final Aggregate', value: '89.83%' },
     activities: [
       'Part of the college cricket team — zonals twice and inter-zonals once',
       'Member of the Students Association',
