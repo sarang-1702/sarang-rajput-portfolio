@@ -25,6 +25,24 @@ export function Projects() {
     const mm = gsap.matchMedia()
     mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
+      const panels = Array.from(track.querySelectorAll<HTMLElement>('.project-panel'))
+      section.dataset.storyReady = 'true'
+
+      const updateActiveProject = (progress: number) => {
+        const viewportCenter = progress * distance() + window.innerWidth / 2
+        const activeIndex = panels.findIndex(
+          (panel) =>
+            viewportCenter >= panel.offsetLeft &&
+            viewportCenter < panel.offsetLeft + panel.offsetWidth,
+        )
+
+        panels.forEach((panel, index) => {
+          panel.dataset.active = index === activeIndex ? 'true' : 'false'
+        })
+        labelsRef.current.forEach((label, index) => {
+          label?.setAttribute('data-active', index === activeIndex ? 'true' : 'false')
+        })
+      }
 
       const tween = gsap.to(track, {
         x: () => -distance(),
@@ -41,14 +59,9 @@ export function Projects() {
             if (barRef.current) {
               barRef.current.style.transform = `scaleX(${self.progress})`
             }
-            const activeIndex = Math.min(
-              featuredProjects.length - 1,
-              Math.floor(self.progress * featuredProjects.length),
-            )
-            labelsRef.current.forEach((label, index) => {
-              label?.setAttribute('data-active', index === activeIndex ? 'true' : 'false')
-            })
+            updateActiveProject(self.progress)
           },
+          onRefresh: (self) => updateActiveProject(self.progress),
         },
       })
 
@@ -56,6 +69,8 @@ export function Projects() {
         tween.scrollTrigger?.kill()
         tween.kill()
         gsap.set(track, { clearProps: 'transform' })
+        delete section.dataset.storyReady
+        panels.forEach((panel) => delete panel.dataset.active)
       }
     })
 
@@ -67,8 +82,9 @@ export function Projects() {
       ref={sectionRef}
       id="work"
       data-header-theme="dark"
+      data-story-ready="false"
       aria-label="Featured projects"
-      className="projects-viewport relative bg-[#04060f]"
+      className="projects-viewport relative bg-[var(--obsidian)]"
     >
       <div ref={trackRef} className="projects-track">
         <ProjectIntro />
@@ -79,7 +95,7 @@ export function Projects() {
 
       <div className="projects-rail pointer-events-none absolute inset-x-0 bottom-0 z-20" aria-hidden="true">
         <div className="shell flex items-center gap-6 py-4">
-          <span className="eyebrow shrink-0 text-[#b9c6f5]">Selected work</span>
+          <span className="eyebrow shrink-0 text-[var(--titanium)]">Selected work</span>
           <div className="flex items-center gap-5">
             {featuredProjects.map((project, index) => (
               <span
@@ -87,7 +103,7 @@ export function Projects() {
                 ref={(element) => {
                   labelsRef.current[index] = element
                 }}
-                data-active={index === 0 ? 'true' : 'false'}
+                data-active="false"
                 className="projects-rail__label eyebrow hidden xl:inline"
               >
                 {project.index} {project.name}
@@ -97,11 +113,11 @@ export function Projects() {
           <span className="relative ml-auto h-px w-24 shrink-0 overflow-hidden bg-white/15 lg:w-40">
             <span
               ref={barRef}
-              className="absolute inset-0 origin-left bg-[#6f8cff]"
+              className="absolute inset-0 origin-left bg-[var(--copper-highlight)]"
               style={{ transform: 'scaleX(0)' }}
             />
           </span>
-          <span className="eyebrow hidden shrink-0 text-[#b9c6f5] md:inline">
+          <span className="eyebrow hidden shrink-0 text-[var(--titanium)] md:inline">
             Travel sideways
           </span>
         </div>

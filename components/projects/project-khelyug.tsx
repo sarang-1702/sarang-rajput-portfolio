@@ -1,10 +1,17 @@
+'use client'
+
+import { useState } from 'react'
 import { khelyug } from '@/lib/portfolio-data'
 import { ScoreboardConcept } from './scoreboard-concept'
 
 export function ProjectKhelyug() {
+  const [activeModule, setActiveModule] = useState(2)
+
   return (
     <article
       aria-labelledby="project-khelyug"
+      data-project="khelyug"
+      data-active="false"
       data-world="khelyug"
       className="project-panel world relative isolate flex shrink-0 flex-col overflow-hidden"
     >
@@ -26,32 +33,43 @@ export function ProjectKhelyug() {
           <div className="lg:col-span-6">
             <h3
               id="project-khelyug"
-              className="font-display text-[clamp(2.6rem,5.6vw,5.5rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.045em] text-[#f4ffe9]"
+              className="font-display text-[clamp(2.6rem,5.6vw,5.5rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.045em] text-[var(--text-primary)]"
             >
               Khelyug
             </h3>
-            <p className="mt-3 max-w-lg text-lg font-medium leading-snug text-[#dfff9a] md:text-xl">
+            <p className="mt-3 max-w-lg text-lg font-medium leading-snug text-[var(--copper-highlight)] md:text-xl">
               {khelyug.tagline}
             </p>
             <p className="panel-lead mt-3.5 max-w-xl text-sm leading-relaxed t-muted md:text-[0.95rem]">
               {khelyug.description}
             </p>
 
-            <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-[var(--world-line)] bg-[var(--world-line)]">
-              {khelyug.modules.map((module) => (
-                <div
+            <div
+              className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-[var(--world-line)] bg-[var(--world-line)]"
+              role="group"
+              aria-label="Explore Khelyug operating modules"
+            >
+              {khelyug.modules.map((module, index) => (
+                <button
                   key={module.name}
-                  className="bg-[#06170f]/95 p-3 transition-colors duration-200 hover:bg-[#0b2418] md:p-3.5"
+                  type="button"
+                  aria-pressed={activeModule === index}
+                  onClick={() => setActiveModule(index)}
+                  className={`min-h-20 bg-[#111416]/95 p-3 text-left transition-colors duration-200 hover:bg-[#1a1e20] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--world-accent)] md:p-3.5 ${
+                    activeModule === index
+                      ? 'bg-[#1a1e20] shadow-[inset_0_0_0_1px_var(--world-accent)]'
+                      : ''
+                  }`}
                 >
                   <p className="font-display text-[0.78rem] font-semibold uppercase tracking-[0.03em] md:text-sm">
                     {module.name}
                   </p>
-                  <p className="mt-1.5 text-[11px] leading-relaxed t-muted md:text-xs">
-                    {module.description}
-                  </p>
-                </div>
+                </button>
               ))}
             </div>
+            <p className="mt-3 min-h-10 text-xs leading-relaxed t-muted" aria-live="polite">
+              {khelyug.modules[activeModule].description}
+            </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] uppercase tracking-[0.16em] t-muted">
               <span className="t-accent">Tech</span>

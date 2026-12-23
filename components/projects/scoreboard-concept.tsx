@@ -14,7 +14,7 @@ export function ScoreboardConcept() {
     <div>
       <div className="scoreboard relative overflow-hidden border border-[var(--world-line)] shadow-[0_34px_80px_-30px_rgba(0,0,0,0.9)]">
         <div className="flex items-center justify-between gap-3 border-b border-[var(--world-line)] px-4 py-3">
-          <p className="eyebrow flex items-center gap-2 text-[#dff5b0]">
+          <p className="eyebrow flex items-center gap-2 text-[var(--titanium)]">
             <span className="khelyug-live size-1.5 rounded-full bg-[var(--world-accent)]" />
             Match OS — concept interface
           </p>
@@ -24,21 +24,21 @@ export function ScoreboardConcept() {
         <div className="grid gap-5 p-4 sm:grid-cols-[1.35fr_1fr] md:p-5">
           <div>
             <div className="flex items-baseline justify-between gap-3">
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.05em] text-[#f4ffe9]">
+              <p className="font-display text-sm font-semibold uppercase tracking-[0.05em] text-[var(--text-primary)]">
                 Titans
               </p>
               <p className="eyebrow t-muted">Innings 2</p>
             </div>
-            <p className="mt-1.5 font-display text-5xl font-extrabold leading-none tracking-[-0.045em] text-[#f6ffe8] md:text-6xl">
+            <p className="mt-1.5 font-display text-5xl font-extrabold leading-none tracking-[-0.045em] text-[var(--liquid-silver)] md:text-6xl">
               148<span className="t-accent">/4</span>
             </p>
-            <p className="mt-2 text-xs text-[#cfe3bd]">
+            <p className="mt-2 text-xs text-[var(--text-secondary)]">
               18.2 ov <span className="opacity-50">·</span> CRR 8.07{' '}
               <span className="opacity-50">·</span> Target 172
             </p>
 
             <div className="scoreboard-card mt-4 border border-[var(--world-line)] p-3">
-              <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.14em] text-[#bfd6a8]">
+              <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
                 <span>Strikers</span>
                 <span>Need 24 off 10</span>
               </div>
@@ -57,10 +57,10 @@ export function ScoreboardConcept() {
                   className={cn(
                     'scoreboard-ball',
                     ball.tone === 'alert'
-                      ? 'border-[#ff7a66]/60 bg-[#ff4057]/10 text-[#ff9a88]'
+                      ? 'border-[var(--copper-highlight)]/60 bg-[var(--burnt-copper)]/14 text-[var(--copper-highlight)]'
                       : ball.tone === 'accent'
                         ? 'border-[var(--world-accent)]/70 bg-[var(--world-accent)]/10 text-[var(--world-accent)]'
-                        : 'text-[#dcebcf]',
+                        : 'text-[var(--text-primary)]',
                   )}
                 >
                   {ball.label}
@@ -70,7 +70,7 @@ export function ScoreboardConcept() {
 
             <div className="scoreboard-card mt-4 border border-[var(--world-line)] p-3">
               <p className="eyebrow t-muted">Score engine</p>
-              <p className="mt-1.5 text-sm font-medium leading-snug text-[#e9f6dc]">
+              <p className="mt-1.5 text-sm font-medium leading-snug text-[var(--text-primary)]">
                 Ball-by-ball · shared across formats
               </p>
             </div>

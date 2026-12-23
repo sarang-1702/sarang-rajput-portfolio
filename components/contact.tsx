@@ -13,7 +13,13 @@ export function Contact() {
       aria-labelledby="contact-title"
       className="world relative isolate overflow-hidden"
     >
-      <div className="contact-stage pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="contact-stage pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <div className="contact-orbit" aria-hidden="true">
+          <span className="contact-orbit__ring contact-orbit__ring--outer" />
+          <span className="contact-orbit__ring contact-orbit__ring--inner" />
+          <span className="contact-orbit__core" />
+        </div>
+      </div>
       <div
         className="bg-grain pointer-events-none absolute inset-0 opacity-[0.15] mix-blend-overlay"
         aria-hidden="true"
@@ -33,7 +39,7 @@ export function Contact() {
                 <span className="chrome-outline block">Something</span>{' '}
                 <span className="block">
                   <span className="chrome-text">Meaningful</span>
-                  <span className="text-[#3f63ff]">.</span>
+                  <span className="text-[var(--copper-highlight)]">.</span>
                 </span>
               </h2>
 
@@ -44,7 +50,7 @@ export function Contact() {
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.16em] t-muted">
                 <span className="flex items-center gap-2">
                   <span
-                    className="size-1.5 rounded-full bg-[#3f63ff] shadow-[0_0_14px_3px_rgba(63,99,255,0.6)]"
+                    className="size-1.5 rounded-full bg-[var(--copper-highlight)] shadow-[0_0_12px_3px_rgba(197,138,104,0.3)]"
                     aria-hidden="true"
                   />
                   Maharashtra, India
@@ -56,7 +62,7 @@ export function Contact() {
 
             <div className="flex flex-col justify-end lg:col-span-5">
               <div className="border-t border-[var(--world-line)]">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--world-line)] py-5">
+                <div className="contact-method -mx-3 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--world-line)] px-3 py-5">
                   <div className="min-w-0">
                     <p className="eyebrow flex items-center gap-2 t-muted">
                       <Mail className="size-3.5" aria-hidden="true" /> Email
@@ -71,7 +77,7 @@ export function Contact() {
                   <CopyEmail email={profile.email} />
                 </div>
 
-                <div className="border-b border-[var(--world-line)] py-5">
+                <div className="contact-method -mx-3 border-b border-[var(--world-line)] px-3 py-5">
                   <p className="eyebrow flex items-center gap-2 t-muted">
                     <Phone className="size-3.5" aria-hidden="true" /> Phone
                   </p>

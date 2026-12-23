@@ -29,7 +29,7 @@ const sourceB = [
 
 function SentimentMotif() {
   return (
-    <div className="border border-[var(--world-line)] bg-[#0a0f1f]/70 p-4">
+    <div className="lab-console border border-[var(--world-line)] bg-[#111416]/80 p-4">
       <p className="eyebrow t-muted">Motif — text to sentiment</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {sentimentExamples.map((example) => (
@@ -38,9 +38,9 @@ function SentimentMotif() {
             className={cn(
               'inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-medium',
               example.tone === 'pos'
-                ? 'border-[#7be3ff]/40 text-[#9cecff]'
+                ? 'border-[var(--titanium)]/40 text-[var(--liquid-silver)]'
                 : example.tone === 'neg'
-                  ? 'border-[#ff8b96]/40 text-[#ffb0b8]'
+                  ? 'border-[var(--copper-highlight)]/45 text-[var(--copper-highlight)]'
                   : 'border-[var(--world-line)] t-muted',
             )}
           >
@@ -50,7 +50,7 @@ function SentimentMotif() {
         ))}
       </div>
       <div
-        className="mt-4 h-1 w-full bg-gradient-to-r from-[#ff8b96] via-white/20 to-[#7be3ff]"
+        className="mt-4 h-1 w-full bg-gradient-to-r from-[var(--burnt-copper)] via-white/20 to-[var(--titanium)]"
         aria-hidden="true"
       />
       <div className="mt-2 flex justify-between text-[9px] uppercase tracking-[0.16em] t-muted">
@@ -67,7 +67,7 @@ function SentimentMotif() {
 
 function PlagiarismMotif() {
   return (
-    <div className="border border-[var(--world-line)] bg-[#0a0f1f]/70 p-4">
+    <div className="lab-console border border-[var(--world-line)] bg-[#111416]/80 p-4">
       <p className="eyebrow t-muted">Motif — source comparison</p>
       <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[10px] leading-relaxed">
         {[sourceA, sourceB].map((lines, column) => (
@@ -75,7 +75,7 @@ function PlagiarismMotif() {
             <p className="border-b border-[var(--world-line)] px-2 py-1 text-[9px] uppercase tracking-[0.14em] t-muted">
               {column === 0 ? 'Source A' : 'Source B'}
             </p>
-            <pre className="overflow-hidden p-1.5 text-[#c9d4f2]">
+            <pre className="overflow-hidden p-1.5 text-[var(--text-primary)]">
               {lines.map((line, index) => (
                 <span
                   key={`${column}-${index}`}
@@ -102,12 +102,13 @@ export function Experiments() {
   return (
     <section
       id="experiments"
-      data-world="silver"
-      data-header-theme="dark"
+      data-world="lab"
+      data-header-theme="light"
       aria-labelledby="experiments-title"
       className="world relative overflow-hidden border-t border-[var(--world-line)]"
     >
-      <div className="shell py-24 md:py-32">
+      <div className="lab-stage pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="shell relative z-10 py-24 md:py-32">
         <ChapterMark index="04" label="Experiments & Academic Builds" />
 
         <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

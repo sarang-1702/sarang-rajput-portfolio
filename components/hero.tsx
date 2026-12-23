@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { HeroBackdrop } from '@/components/hero-backdrop'
+import { HeroScrollHeadline } from '@/components/hero-scroll-headline'
 import { GithubIcon, LinkedinIcon } from '@/components/icons'
 import { profile } from '@/lib/portfolio-data'
 
@@ -21,43 +22,27 @@ export function Hero() {
         <div className="shell flex flex-1 flex-col justify-end pb-12 pt-28 md:pt-32 lg:pb-14">
           <p className="hero-rise eyebrow flex flex-wrap items-center gap-x-3 gap-y-1" style={delay(0)}>
             <span
-              className="size-1.5 rounded-full bg-[#3f63ff] shadow-[0_0_16px_4px_rgba(63,99,255,0.6)]"
+              className="size-1.5 rounded-full bg-[var(--burnt-copper)] shadow-[0_0_14px_3px_rgba(166,94,63,0.42)]"
               aria-hidden="true"
             />
-            <span>Developer</span>
-            <span className="opacity-40" aria-hidden="true">
-              ·
-            </span>
-            <span>Product Builder</span>
-            <span className="opacity-40" aria-hidden="true">
-              ·
-            </span>
-            <span>Technology Explorer</span>
+            {profile.roles.map((role, index) => (
+              <span key={role} className="flex items-center gap-x-3">
+                {index > 0 && (
+                  <span className="opacity-40" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                {role}
+              </span>
+            ))}
           </p>
 
-          <h1 className="mt-5 font-display text-[clamp(2.7rem,min(10.4vw,15vh),9.75rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.045em]">
-            <span className="hero-line">
-              <span className="chrome-text" style={delay(70)}>
-                I Build
-              </span>
-            </span>{' '}
-            <span className="hero-line">
-              <span className="chrome-outline" style={delay(150)}>
-                What&rsquo;s
-              </span>
-            </span>{' '}
-            <span className="hero-line">
-              <span style={delay(230)}>
-                <span className="chrome-text">Next</span>
-                <span className="text-[#3f63ff]">.</span>
-              </span>
-            </span>
-          </h1>
+          <HeroScrollHeadline />
 
           <div className="mt-7 grid gap-7 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p
-                className="hero-rise text-lg font-medium leading-snug tracking-[-0.01em] text-[#e9efff] md:text-xl"
+                className="hero-rise text-lg font-medium leading-snug tracking-[-0.01em] text-[var(--text-primary)] md:text-xl"
                 style={delay(430)}
               >
                 {profile.tagline}
@@ -75,13 +60,13 @@ export function Hero() {
               >
                 <a
                   href="#work"
-                  className="inline-flex items-center gap-2 bg-[#2b4eff] px-5 py-3.5 text-[13px] font-semibold tracking-[0.02em] text-white shadow-[0_16px_44px_-14px_rgba(43,78,255,0.9)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#3f63ff]"
+                  className="inline-flex items-center gap-2 bg-[var(--burnt-copper-control)] px-5 py-3.5 text-[13px] font-semibold tracking-[0.02em] text-[var(--obsidian)] shadow-[0_16px_40px_-18px_rgba(177,107,75,0.72)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--copper-highlight)]"
                 >
                   Explore My Work <ArrowDown className="size-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 border border-[#b9c7ff]/35 bg-white/[0.03] px-5 py-3.5 text-[13px] font-semibold tracking-[0.02em] text-[#eef2ff] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#6fe3ff]/70 hover:bg-white/[0.07]"
+                  className="inline-flex items-center gap-2 border border-[var(--shadow-chrome)] bg-white/[0.025] px-5 py-3.5 text-[13px] font-semibold tracking-[0.02em] text-[var(--text-primary)] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--copper-highlight)] hover:bg-white/[0.05]"
                 >
                   Let&rsquo;s Connect <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
@@ -94,7 +79,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile (opens in a new tab)"
-                  className="inline-flex size-11 items-center justify-center border border-[#b9c7ff]/25 bg-white/[0.03] text-[#e7edff] transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-[#6fe3ff]/70 hover:text-[#6fe3ff]"
+                  className="inline-flex size-11 items-center justify-center border border-[var(--shadow-chrome)] bg-white/[0.025] text-[var(--text-primary)] transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-[var(--copper-highlight)] hover:text-[var(--copper-highlight)]"
                 >
                   <GithubIcon className="size-[18px]" />
                 </a>
@@ -103,7 +88,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile (opens in a new tab)"
-                  className="inline-flex size-11 items-center justify-center border border-[#b9c7ff]/25 bg-white/[0.03] text-[#e7edff] transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-[#6fe3ff]/70 hover:text-[#6fe3ff]"
+                  className="inline-flex size-11 items-center justify-center border border-[var(--shadow-chrome)] bg-white/[0.025] text-[var(--text-primary)] transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-[var(--copper-highlight)] hover:text-[var(--copper-highlight)]"
                 >
                   <LinkedinIcon className="size-[18px]" />
                 </a>
@@ -114,13 +99,13 @@ export function Hero() {
               className="hero-rise hidden justify-self-end xl:col-span-4 xl:col-start-9 xl:block"
               style={delay(650)}
             >
-              <p className="eyebrow text-[#93a5d8]">What drives me</p>
-              <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-[#dbe4ff]">
+              <p className="eyebrow text-[var(--text-secondary)]">What drives me</p>
+              <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-[var(--text-primary)]">
                 {profile.supportingStatement}
               </p>
               <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed t-muted">
                 <span
-                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#3f63ff] shadow-[0_0_12px_3px_rgba(63,99,255,0.6)]"
+                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--copper-highlight)] shadow-[0_0_12px_3px_rgba(197,138,104,0.32)]"
                   aria-hidden="true"
                 />
                 {profile.status} · Building Khelyug

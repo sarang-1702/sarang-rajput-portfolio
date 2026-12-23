@@ -38,12 +38,13 @@ export function Education() {
   return (
     <section
       id="education"
-      data-world="paper"
+      data-world="education"
       data-header-theme="light"
       aria-labelledby="education-title"
       className="world relative overflow-hidden border-t border-[var(--world-line)]"
     >
-      <div className="shell py-20 md:py-28">
+      <div className="education-stage pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="shell relative z-10 py-20 md:py-28">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <ChapterMark index="02" label="Education" />

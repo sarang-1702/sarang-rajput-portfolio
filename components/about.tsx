@@ -7,12 +7,12 @@ export function About() {
     <>
       <section
         id="about"
-        data-world="paper"
+        data-world="about"
         data-header-theme="light"
         aria-labelledby="about-title"
         className="world relative overflow-hidden border-t border-[var(--world-line)]"
       >
-        <div className="paper-grain pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="about-stage pointer-events-none absolute inset-0" aria-hidden="true" />
 
         <div className="shell relative py-24 md:py-32 lg:py-40">
           <ChapterMark index="02" label="About" />
@@ -57,22 +57,22 @@ export function About() {
                 {about.lead}
               </p>
 
-              <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
-                {about.paragraphs.map((paragraph) => (
-                  <div
-                    key={paragraph}
-                    className="border-t border-[var(--world-line)] pt-5"
-                  >
-                    <span
-                      className="mb-4 block h-1 w-8 bg-[var(--world-accent)]"
-                      aria-hidden="true"
-                    />
+              <ol
+                aria-label="A short account of my interests and approach"
+                className="about-thread mt-10"
+              >
+                {about.paragraphs.map((paragraph, index) => (
+                  <li key={paragraph} className="about-thread__entry">
+                    <span className="about-thread__index" aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    <span className="about-thread__node" aria-hidden="true" />
                     <p className="text-base leading-relaxed t-muted md:text-[1.0625rem]">
                       {paragraph}
                     </p>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           </div>
         </div>
@@ -89,14 +89,14 @@ export function About() {
           aria-hidden="true"
         />
         <div className="shell relative py-20 md:py-28">
-          <p className="eyebrow flex items-center gap-3 text-[#9fb0e0]">
-            <span className="h-px w-8 bg-[#3f63ff]" aria-hidden="true" />
+          <p className="eyebrow flex items-center gap-3 text-[var(--text-secondary)]">
+            <span className="h-px w-8 bg-[var(--copper-highlight)]" aria-hidden="true" />
             The operating principle
           </p>
           <ScrollWords
             text={profile.centralMessage}
             accentFrom="Then"
-            className="mt-6 max-w-6xl font-display text-[clamp(2rem,5.2vw,4.9rem)] font-semibold uppercase leading-[1.02] tracking-[-0.035em] text-[#f4f7ff]"
+            className="mt-6 max-w-6xl font-display text-[clamp(2rem,5.2vw,4.9rem)] font-semibold uppercase leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]"
           />
         </div>
       </section>

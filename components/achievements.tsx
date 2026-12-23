@@ -8,13 +8,13 @@ export function Achievements() {
     <section
       id="achievements"
       data-world="achievements"
-      data-header-theme="dark"
+      data-header-theme="light"
       aria-labelledby="achievements-title"
       className="world relative overflow-hidden border-t border-[var(--world-line)]"
     >
       <div className="achievements-stage pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="shell relative py-24 md:py-32">
+      <div className="shell relative z-10 py-24 md:py-32">
         <ChapterMark index="06" label="Achievements" />
 
         <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -30,17 +30,18 @@ export function Achievements() {
           </p>
         </div>
 
-        <ol className="mt-14 space-y-6">
+        <ol className="achievement-timeline mt-14 space-y-6">
           {hackathons.map((hackathon) => (
             <li
               key={hackathon.name}
-              className="achievement-panel relative overflow-hidden border border-[var(--world-line)] p-6 md:p-9"
+              className="achievement-timeline__item achievement-panel relative overflow-hidden border border-[var(--world-line)] p-6 md:p-9"
             >
               <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
                 <div className="lg:col-span-6">
                   <p className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1 t-muted">
                     <Trophy className="size-3.5 t-accent" aria-hidden="true" />
-                    Hackathon <span className="opacity-50">·</span> Project — {hackathon.project}
+                    Hackathon participation <span className="opacity-50">·</span> Project —{' '}
+                    {hackathon.project}
                   </p>
                   <h3 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-[-0.025em] md:text-4xl">
                     {hackathon.name}

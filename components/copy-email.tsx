@@ -46,7 +46,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex items-center gap-2 border border-[var(--world-line)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#dfe6ff] transition-colors duration-200 hover:border-[var(--world-accent-2)] hover:text-[var(--world-accent-2)]"
+        className="inline-flex items-center gap-2 border border-[var(--world-line)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--world-accent-2)] hover:text-[var(--world-accent-2)]"
         aria-label={`Copy email address ${email}`}
       >
         {state === 'copied' ? (

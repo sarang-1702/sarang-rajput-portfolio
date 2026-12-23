@@ -88,12 +88,12 @@ export function Capabilities() {
     <section
       ref={sectionRef}
       id="stack"
-      data-world="cobalt"
+      data-world="capabilities"
       data-header-theme="dark"
       aria-labelledby="stack-title"
       className="world relative isolate overflow-hidden"
     >
-      <div className="cobalt-stage pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="capabilities-stage pointer-events-none absolute inset-0" aria-hidden="true" />
       <span
         ref={wordRef}
         aria-hidden="true"
@@ -177,10 +177,10 @@ export function Capabilities() {
               id="tech-panel"
               role="tabpanel"
               aria-labelledby={`tech-tab-${active.id}`}
-              className="relative overflow-hidden border border-[var(--world-line)] bg-[#040c3a]/60 backdrop-blur-sm"
+              className="relative overflow-hidden border border-[var(--world-line)] bg-[#111416]/85 backdrop-blur-sm"
             >
               <div className="flex items-center justify-between gap-4 border-b border-[var(--world-line)] px-4 py-3 md:px-5">
-                <p className="eyebrow text-[#c0d0ff]">
+                <p className="eyebrow text-[var(--titanium)]">
                   System map <span className="opacity-50">/</span> {active.code}
                 </p>
                 <p className="eyebrow t-muted">
@@ -189,7 +189,7 @@ export function Capabilities() {
               </div>
 
               {/* Desktop constellation */}
-              <div className="relative hidden aspect-[1/0.88] w-full lg:block">
+              <div className="constellation-map relative hidden aspect-[1/0.88] w-full lg:block">
                 <svg
                   viewBox="0 0 100 100"
                   preserveAspectRatio="none"
@@ -202,7 +202,7 @@ export function Capabilities() {
                     rx="33"
                     ry="29"
                     fill="none"
-                    stroke="rgba(170,195,255,0.2)"
+                    stroke="rgba(174,180,183,0.18)"
                     strokeWidth="1"
                     strokeDasharray="1.5 3"
                     vectorEffect="non-scaling-stroke"
@@ -214,7 +214,8 @@ export function Capabilities() {
                       y1="50"
                       x2={position.x}
                       y2={position.y}
-                      stroke="rgba(170,195,255,0.32)"
+                      className="constellation-line"
+                      stroke="rgba(174,180,183,0.22)"
                       strokeWidth="1"
                       vectorEffect="non-scaling-stroke"
                     />
@@ -224,15 +225,15 @@ export function Capabilities() {
                     cy="50"
                     r="11"
                     fill="none"
-                    stroke="rgba(125,232,255,0.35)"
+                    stroke="rgba(197,138,104,0.32)"
                     strokeWidth="1"
                     vectorEffect="non-scaling-stroke"
                   />
                 </svg>
 
                 <div className="constellation-hub absolute left-1/2 top-1/2 flex size-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full text-center">
-                  <span className="eyebrow text-[9px] text-[#9fb8ff]">Core</span>
-                  <span className="mt-1 font-display text-lg font-bold tracking-[-0.02em] text-white">
+                  <span className="eyebrow text-[9px] text-[var(--text-secondary)]">Core</span>
+                  <span className="mt-1 font-display text-lg font-bold tracking-[-0.02em] text-[var(--liquid-silver)]">
                     {active.code}
                   </span>
                 </div>
