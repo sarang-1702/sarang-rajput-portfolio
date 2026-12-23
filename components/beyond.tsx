@@ -64,7 +64,7 @@ export function Beyond() {
         </div>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <figure className="relative lg:col-span-5">
+          <figure className="beyond-photo group relative lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
                 src="/images/beyond-track.png"
@@ -75,16 +75,16 @@ export function Beyond() {
                 data-parallax
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0b0908]/85 via-[#0b0908]/10 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#090a0b]/88 via-[#090a0b]/12 to-transparent"
                 aria-hidden="true"
               />
             </div>
             <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-              <p className="eyebrow text-[#ffce9a]">{beyond.athletics.kind}</p>
-              <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.025em] text-[#fdf6ec] md:text-3xl">
+              <p className="eyebrow text-[var(--copper-highlight)]">{beyond.athletics.kind}</p>
+              <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.025em] text-[var(--text-primary)] md:text-3xl">
                 {beyond.athletics.title}
               </p>
-              <p className="mt-1.5 text-sm text-[#e8dccb]">{beyond.athletics.description}</p>
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{beyond.athletics.description}</p>
             </figcaption>
           </figure>
 
@@ -133,7 +133,7 @@ export function Beyond() {
             </dl>
           </div>
 
-          <figure className="relative order-1 overflow-hidden lg:order-2 lg:col-span-6">
+          <figure className="beyond-photo group relative order-1 overflow-hidden lg:order-2 lg:col-span-6">
             <div className="relative aspect-[16/11] overflow-hidden">
               <Image
                 src="/images/beyond-cricket.png"
@@ -144,7 +144,7 @@ export function Beyond() {
                 data-parallax
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0b0908]/55 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#090a0b]/62 via-transparent to-transparent"
                 aria-hidden="true"
               />
             </div>

@@ -10,19 +10,30 @@ export function HeroBackdrop() {
   const [objectReady, setObjectReady] = useState(false)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!window.matchMedia('(min-width: 900px)').matches) return
-
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const desktopViewport = window.matchMedia('(min-width: 900px)')
+    let webglAvailable = false
     try {
       const canvas = document.createElement('canvas')
-      // Three.js needs WebGL 2 — checking that keeps the canvas from mounting
-      // on software-only environments, where the CSS sculpture takes over.
-      if (!canvas.getContext('webgl2')) return
+      webglAvailable = Boolean(canvas.getContext('webgl2'))
     } catch {
-      return
+      webglAvailable = false
     }
 
-    setShowObject(true)
+    const updateObjectVisibility = () => {
+      const shouldShow = webglAvailable && desktopViewport.matches && !motionPreference.matches
+      setShowObject(shouldShow)
+      if (!shouldShow) setObjectReady(false)
+    }
+
+    updateObjectVisibility()
+    motionPreference.addEventListener('change', updateObjectVisibility)
+    desktopViewport.addEventListener('change', updateObjectVisibility)
+
+    return () => {
+      motionPreference.removeEventListener('change', updateObjectVisibility)
+      desktopViewport.removeEventListener('change', updateObjectVisibility)
+    }
   }, [])
 
   return (
@@ -32,7 +43,7 @@ export function HeroBackdrop() {
       <div className="hero-vignette absolute inset-0" />
       <div className="bg-grain absolute inset-0 opacity-[0.16] mix-blend-overlay" />
 
-      <div className="absolute right-[-7%] top-[42%] hidden h-[min(52vw,660px)] w-[min(52vw,660px)] -translate-y-1/2 md:block">
+      <div className="hero-sculpture-wrap absolute top-[42%] hidden -translate-y-1/2 overflow-hidden md:block">
         {!objectReady && (
           <div className="hero-sculpture">
             <span className="hero-sculpture__glow" />

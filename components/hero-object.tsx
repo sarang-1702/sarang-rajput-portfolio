@@ -34,33 +34,44 @@ function Sculpture() {
         <mesh ref={knot}>
           <torusKnotGeometry args={[1.02, 0.31, 240, 40, 2, 3]} />
           <meshPhysicalMaterial
-            color="#e4ebff"
+            color="#aeb4b7"
             metalness={1}
-            roughness={0.07}
+            roughness={0.16}
             clearcoat={1}
-            clearcoatRoughness={0.08}
-            envMapIntensity={1.7}
+            clearcoatRoughness={0.14}
+            envMapIntensity={1.5}
           />
         </mesh>
       </Float>
 
       <mesh ref={ring} rotation={[Math.PI / 2.35, 0, 0]}>
         <torusGeometry args={[1.86, 0.011, 12, 220]} />
-        <meshBasicMaterial color="#8ea6ff" toneMapped={false} />
+        <meshPhysicalMaterial
+          color="#a65e3f"
+          metalness={1}
+          roughness={0.22}
+          clearcoat={0.7}
+          clearcoatRoughness={0.2}
+        />
       </mesh>
 
       <mesh position={[1.56, 0.96, 0.4]}>
         <sphereGeometry args={[0.085, 32, 32]} />
-        <meshPhysicalMaterial color="#ffffff" metalness={1} roughness={0.04} envMapIntensity={1.8} />
+        <meshPhysicalMaterial
+          color="#e5e8e7"
+          metalness={1}
+          roughness={0.12}
+          envMapIntensity={1.6}
+        />
       </mesh>
       <mesh position={[-1.5, -0.92, 0.2]}>
         <sphereGeometry args={[0.06, 32, 32]} />
         <meshPhysicalMaterial
-          color="#2b4eff"
+          color="#c58a68"
           metalness={0.9}
-          roughness={0.1}
-          emissive="#1a36ff"
-          emissiveIntensity={0.75}
+          roughness={0.18}
+          emissive="#713d2c"
+          emissiveIntensity={0.12}
         />
       </mesh>
     </group>
@@ -96,39 +107,39 @@ export default function HeroObject({
   return (
     <CanvasBoundary onError={onError}>
       <Canvas
-        dpr={[1, 1.75]}
-        camera={{ position: [0, 0, 4.7], fov: 35 }}
+        dpr={[1, 1.5]}
+        camera={{ position: [0, 0, 7.2], fov: 35 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         style={{ pointerEvents: 'none' }}
         onCreated={() => onReady?.()}
       >
-        <ambientLight intensity={0.32} />
-        <directionalLight position={[4, 5, 6]} intensity={2.4} color="#ffffff" />
-        <directionalLight position={[-5, -2, 3]} intensity={3.2} color="#2b4eff" />
-        <directionalLight position={[0, -4, -3]} intensity={1.6} color="#6fe3ff" />
+        <ambientLight intensity={0.36} color="#aeb4b7" />
+        <directionalLight position={[4, 5, 6]} intensity={2.4} color="#e5e8e7" />
+        <directionalLight position={[-5, -2, 3]} intensity={1.25} color="#c58a68" />
+        <directionalLight position={[0, -4, -3]} intensity={1.35} color="#626b70" />
 
         <Sculpture />
 
         <Environment resolution={256} frames={1}>
           <group rotation={[-Math.PI / 3, 0, 1]}>
-            <Lightformer form="circle" intensity={4.5} position={[0, 5, -9]} scale={2.2} color="#ffffff" />
+            <Lightformer form="circle" intensity={4.5} position={[0, 5, -9]} scale={2.2} color="#e5e8e7" />
             <Lightformer
               form="rect"
-              intensity={6}
+              intensity={3.5}
               position={[-5, 1, -1]}
               rotation-y={Math.PI / 2}
               scale={[8, 2.4, 1]}
-              color="#2b4eff"
+              color="#713d2c"
             />
             <Lightformer
               form="rect"
-              intensity={4}
+              intensity={3}
               position={[5, -1, -1]}
               rotation-y={-Math.PI / 2}
               scale={[8, 3, 1]}
-              color="#a9bcff"
+              color="#aeb4b7"
             />
-            <Lightformer form="ring" intensity={3} position={[0, -4, 2]} scale={3} color="#6fe3ff" />
+            <Lightformer form="ring" intensity={1.6} position={[0, -4, 2]} scale={3} color="#c58a68" />
           </group>
         </Environment>
       </Canvas>

@@ -26,7 +26,7 @@ export function ProjectIntro() {
       </div>
 
       <div className="relative mt-12 flex items-center gap-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--world-line)] text-[#c8d5ff]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--world-line)] text-[var(--titanium)]">
           <MoveRight className="size-4" aria-hidden="true" />
         </span>
         <p className="eyebrow t-muted">

@@ -155,7 +155,7 @@ export function SiteHeader() {
             className="flex items-center gap-3"
             aria-label="Sarang Rajput — back to top"
           >
-            <span className="chrome-mono flex size-9 items-center justify-center font-display text-[11px] font-extrabold tracking-[-0.02em] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),inset_0_-1px_0_rgba(0,0,0,0.28),0_6px_18px_rgba(43,78,255,0.3)]">
+            <span className="chrome-mono flex size-9 items-center justify-center font-display text-[11px] font-extrabold tracking-[-0.02em] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),inset_0_-1px_0_rgba(0,0,0,0.28),0_6px_18px_rgba(197,138,104,0.2)]">
               SR
             </span>
             <span className="hidden flex-col leading-none xl:flex">
@@ -243,7 +243,7 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Site index"
-            className="mobile-index fixed inset-0 z-[150] flex flex-col overflow-y-auto text-[#eef2ff]"
+            className="mobile-index fixed inset-0 z-[150] flex flex-col overflow-y-auto text-[var(--text-primary)]"
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduceMotion ? undefined : { opacity: 0 }}
@@ -255,7 +255,7 @@ export function SiteHeader() {
             />
             <div className="relative flex min-h-full flex-col px-5 pb-10 pt-5 sm:px-8">
               <div className="flex items-center justify-between">
-                <span className="eyebrow text-[#9fb0e0]">Index / 2026</span>
+                <span className="eyebrow text-[var(--text-secondary)]">Index / 2026</span>
                 <button
                   ref={closeButtonRef}
                   type="button"
@@ -287,13 +287,13 @@ export function SiteHeader() {
                         className="flex items-baseline justify-between gap-4 py-4"
                       >
                         <span className="flex items-baseline gap-4">
-                          <span className="eyebrow text-[#8fa2d8]">{chapter.index}</span>
+                          <span className="eyebrow text-[var(--text-secondary)]">{chapter.index}</span>
                           <span className="font-display text-[clamp(1.6rem,7vw,2.6rem)] font-extrabold uppercase leading-none tracking-[-0.03em]">
                             {chapter.label}
                           </span>
                         </span>
                         <ArrowUpRight
-                          className="size-5 shrink-0 text-[#8fa2d8]"
+                          className="size-5 shrink-0 text-[var(--text-secondary)]"
                           aria-hidden="true"
                         />
                       </a>
@@ -305,11 +305,11 @@ export function SiteHeader() {
               <div className="mt-10 space-y-4 border-t border-white/12 pt-6 text-sm">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="block break-all font-medium text-[#dbe4ff]"
+                  className="block break-all font-medium text-[var(--text-primary)]"
                 >
                   {profile.email}
                 </a>
-                <div className="flex items-center gap-5 text-[#a9b6dd]">
+                <div className="flex items-center gap-5 text-[var(--text-secondary)]">
                   <a
                     href={profile.github}
                     target="_blank"

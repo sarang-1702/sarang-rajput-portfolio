@@ -63,7 +63,7 @@ export default function Page() {
         <Experience />
 
         <ChapterTransition
-          tone="cobalt"
+          tone="graphite"
           items={[
             'Software',
             'Artificial intelligence',
@@ -96,7 +96,7 @@ export default function Page() {
         <Beyond />
 
         <ChapterTransition
-          tone="cobalt"
+          tone="graphite"
           reverse
           items={['Have an idea?', 'Say hello', 'Collaborate', 'Build something meaningful']}
         />

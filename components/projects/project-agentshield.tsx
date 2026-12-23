@@ -5,6 +5,8 @@ export function ProjectAgentshield() {
   return (
     <article
       aria-labelledby="project-agentshield"
+      data-project="agentshield"
+      data-active="false"
       data-world="agentshield"
       className="project-panel world relative isolate flex shrink-0 flex-col overflow-hidden"
     >
@@ -27,7 +29,7 @@ export function ProjectAgentshield() {
           <div className="lg:col-span-5">
             <h3
               id="project-agentshield"
-              className="font-display text-[clamp(1.9rem,3.9vw,4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-[#eef2f8]"
+              className="font-display text-[clamp(1.9rem,3.9vw,4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-[var(--text-primary)]"
             >
               Agent<span className="t-alert">Shield</span>
             </h3>
@@ -40,7 +42,7 @@ export function ProjectAgentshield() {
 
             <blockquote className="panel-tight mt-5 border-l-2 border-[var(--world-alert)] pl-4">
               <p className="eyebrow t-muted">Core idea</p>
-              <p className="mt-1.5 max-w-md text-base font-medium leading-snug text-[#e6edf6] md:text-[1.05rem]">
+              <p className="mt-1.5 max-w-md text-base font-medium leading-snug text-[var(--text-primary)] md:text-[1.05rem]">
                 {agentshield.coreIdea}
               </p>
             </blockquote>
@@ -49,7 +51,7 @@ export function ProjectAgentshield() {
               {agentshield.concepts.map((concept) => (
                 <li
                   key={concept}
-                  className="panel-chip border border-[var(--world-line)] bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-[#d7e0ee]"
+                  className="panel-chip border border-[var(--world-line)] bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)]"
                 >
                   {concept}
                 </li>

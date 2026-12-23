@@ -1,15 +1,15 @@
-type Tone = 'cobalt' | 'ink' | 'paper' | 'amber'
+type Tone = 'graphite' | 'ink' | 'paper' | 'amber'
 
 export function ChapterTransition({
   items,
-  tone = 'cobalt',
+  tone = 'graphite',
   reverse = false,
 }: {
   items: string[]
   tone?: Tone
   reverse?: boolean
 }) {
-  const headerTheme = tone === 'paper' ? 'light' : 'dark'
+  const headerTheme = 'dark'
 
   return (
     <div

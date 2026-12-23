@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#04060f',
+  themeColor: '#090a0b',
   width: 'device-width',
   initialScale: 1,
 }
@@ -94,7 +94,9 @@ export default function RootLayout({
         <SiteIntro />
         <SmoothScroll />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && process.env.VERCEL === '1' ? (
+          <Analytics />
+        ) : null}
       </body>
     </html>
   )
