@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useRef } from 'react'
+import { Fragment } from 'react'
 import type { CSSProperties } from 'react'
 import {
   motion,
@@ -20,24 +20,24 @@ function Character({
   char,
   index,
   centerIndex,
-  progress,
-  copperChrome,
+  scrollY,
+  copperTint = false,
 }: {
   char: string
   index: number
   centerIndex: number
-  progress: MotionValue<number>
-  copperChrome: boolean
+  scrollY: MotionValue<number>
+  copperTint?: boolean
 }) {
   const distance = index - centerIndex
-  const x = useTransform(progress, [0, 0.92], [distance * 1.7, 0])
-  const y = useTransform(progress, [0, 0.92], [Math.abs(distance) * 0.4, 0])
-  const rotateX = useTransform(progress, [0, 0.92], [distance * 5, 0])
-  const scale = useTransform(progress, [0, 0.92], [0.98, 1])
+  const x = useTransform(scrollY, [0, 620], [0, distance * 3.4])
+  const y = useTransform(scrollY, [0, 620], [0, Math.abs(distance) * 1.1])
+  const rotateX = useTransform(scrollY, [0, 620], [0, distance * 6])
+  const scale = useTransform(scrollY, [0, 620], [1, 0.94])
 
   return (
     <motion.span
-      className={`hero-character hero-character--chrome${copperChrome ? ' hero-character--copper' : ''}`}
+      className={`hero-character hero-character--monument${copperTint ? ' hero-character--copper-tint' : ''}`}
       aria-hidden="true"
       style={{ x, y, rotateX, scale, transformOrigin: 'center center' }}
     >
@@ -46,14 +46,14 @@ function Character({
   )
 }
 
-function KineticName({
+function KineticWord({
   text,
-  progress,
-  copperChrome = false,
+  scrollY,
+  copperTint = false,
 }: {
   text: string
-  progress: MotionValue<number>
-  copperChrome?: boolean
+  scrollY: MotionValue<number>
+  copperTint?: boolean
 }) {
   const characters = Array.from(text)
   const centerIndex = (characters.length - 1) / 2
@@ -69,8 +69,8 @@ function KineticName({
             char={char}
             index={index}
             centerIndex={centerIndex}
-            progress={progress}
-            copperChrome={copperChrome}
+            scrollY={scrollY}
+            copperTint={copperTint}
           />
         ),
       )}
@@ -79,43 +79,43 @@ function KineticName({
 }
 
 function AnimatedName() {
-  const headingRef = useRef<HTMLHeadingElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: headingRef,
-    offset: ['start end', 'end start'],
-  })
+  const { scrollY } = useScroll()
+  const opacity = useTransform(scrollY, [0, 560], [1, 0.14])
+  const y = useTransform(scrollY, [0, 620], [0, -28])
 
   return (
-    <h1
-      ref={headingRef}
+    <motion.h1
       aria-label={profile.name}
-      className="hero-identity mt-4 font-display font-extrabold uppercase"
-      style={{ perspective: 900 }}
+      style={{ opacity, y, perspective: 1000 }}
+      className="hero-crossing-title font-display font-extrabold uppercase"
     >
       <span className="hero-line" aria-hidden="true">
-        <span className="chrome-text hero-chrome-parent" style={delay(70)}>
-          <KineticName text={firstName} progress={scrollYProgress} />
+        <span className="hero-word-inner" style={delay(120)}>
+          <KineticWord text={firstName} scrollY={scrollY} />
         </span>
       </span>
       <span className="hero-line" aria-hidden="true">
-        <span className="chrome-text hero-chrome-parent hero-name-second" style={delay(150)}>
-          <KineticName text={lastName} progress={scrollYProgress} copperChrome />
+        <span className="hero-word-inner" style={delay(210)}>
+          <KineticWord text={lastName} scrollY={scrollY} copperTint />
         </span>
       </span>
-    </h1>
+    </motion.h1>
   )
 }
 
 function StaticName() {
   return (
-    <h1 aria-label={profile.name} className="hero-identity mt-4 font-display font-extrabold uppercase">
+    <h1 aria-label={profile.name} className="hero-crossing-title font-display font-extrabold uppercase">
       <span className="hero-line" aria-hidden="true">
-        <span className="chrome-text" style={delay(70)}>
+        <span className="hero-word-inner hero-character--monument" style={delay(120)}>
           {firstName}
         </span>
       </span>
       <span className="hero-line" aria-hidden="true">
-        <span className="chrome-text hero-name-second" style={delay(150)}>
+        <span
+          className="hero-word-inner hero-character--monument hero-character--copper-tint"
+          style={delay(210)}
+        >
           {lastName}
         </span>
       </span>

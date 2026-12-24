@@ -33,12 +33,12 @@ export function Contact() {
             <div className="lg:col-span-7">
               <h2
                 id="contact-title"
-                className="font-display text-[clamp(2.3rem,5.8vw,6rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em]"
+                className="font-display text-[clamp(2.2rem,5.4vw,5.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em]"
               >
-                <span className="chrome-text block">Let&rsquo;s Build</span>{' '}
-                <span className="chrome-outline block">Something</span>{' '}
+                <span className="chrome-text block">Bring a</span>{' '}
+                <span className="chrome-outline block">Problem Worth</span>{' '}
                 <span className="block">
-                  <span className="chrome-text">Meaningful</span>
+                  <span className="chrome-text">Solving</span>
                   <span className="text-[var(--copper-highlight)]">.</span>
                 </span>
               </h2>
@@ -129,8 +129,8 @@ export function Contact() {
         <footer className="border-t border-[var(--world-line)]">
           <div className="shell flex flex-col gap-4 py-7 text-[11px] uppercase tracking-[0.18em] t-muted md:flex-row md:items-center md:justify-between">
             <p>© 2026 Sarang Rajput</p>
-            <p className="hidden text-[var(--world-fg)] opacity-80 lg:block">
-              I explore what&apos;s possible. Then I build it.
+            <p className="hidden text-[var(--world-fg)] opacity-75 lg:block">
+              Exhibition 01—08 · Obsidian × Liquid Chrome × Burnt Copper
             </p>
             <div className="flex items-center gap-5">
               <a

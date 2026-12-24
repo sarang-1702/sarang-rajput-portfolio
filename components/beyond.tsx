@@ -67,10 +67,12 @@ export function Beyond() {
           <figure className="beyond-photo group relative lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
-                src="/images/beyond-track.png"
+                src="/images/beyond-track.webp"
                 alt="Silhouette of a sprinter exploding out of starting blocks on a track at dusk."
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
+                loading="lazy"
+                decoding="async"
                 className="scale-[1.16] object-cover"
                 data-parallax
               />
@@ -121,25 +123,33 @@ export function Beyond() {
               {beyond.cricket.description}
             </p>
 
-            <dl className="mt-7 grid max-w-md grid-cols-2 gap-px overflow-hidden border border-[var(--world-line)] bg-[var(--world-line)]">
-              {beyond.cricket.stats.map((stat) => (
-                <div key={stat.label} className="bg-[var(--world-bg)] p-5">
-                  <dt className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] t-accent">
-                    {stat.value}
-                  </dt>
-                  <dd className="eyebrow mt-2.5 t-muted">{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-7 max-w-md border border-[var(--world-line)] bg-[var(--obsidian)]/70">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--world-line)] px-4 py-2 text-[9.5px] font-mono uppercase tracking-[0.16em] text-[var(--titanium)]">
+                <span>Team Record · Cricket</span>
+                <span className="text-[var(--copper-highlight)]">Diploma Years</span>
+              </div>
+              <dl className="grid grid-cols-2 gap-px bg-[var(--world-line)]">
+                {beyond.cricket.stats.map((stat) => (
+                  <div key={stat.label} className="bg-[var(--world-bg)] p-5">
+                    <dt className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] t-accent">
+                      {stat.value}
+                    </dt>
+                    <dd className="eyebrow mt-2.5 t-muted">{stat.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
 
           <figure className="beyond-photo group relative order-1 overflow-hidden lg:order-2 lg:col-span-6">
             <div className="relative aspect-[16/11] overflow-hidden">
               <Image
-                src="/images/beyond-cricket.png"
+                src="/images/beyond-cricket.webp"
                 alt="A red leather cricket ball resting beside wooden stumps on a pitch in golden evening light."
                 fill
                 sizes="(min-width: 1024px) 48vw, 100vw"
+                loading="lazy"
+                decoding="async"
                 className="scale-[1.16] object-cover"
                 data-parallax
               />

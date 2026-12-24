@@ -64,7 +64,7 @@ export function CopyEmail({ email }: { email: string }) {
             : ''}
       </span>
       {state === 'error' && (
-        <span className="text-[11px] text-[#ffb0b8]" aria-hidden="true">
+        <span className="text-[11px] text-[var(--copper-highlight)]" aria-hidden="true">
           Copy failed
         </span>
       )}

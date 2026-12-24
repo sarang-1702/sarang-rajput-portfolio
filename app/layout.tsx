@@ -20,9 +20,16 @@ const spaceGrotesk = Space_Grotesk({
 
 const title = 'Sarang Rajput — Developer, Product Builder & Technology Explorer'
 const description =
-  'Portfolio of Sarang Rajput — a third-year Computer Engineering student, developer and product builder from Maharashtra, India. Turning ambitious ideas into meaningful digital experiences through Khelyug, EcoGrid AI, AgentShield and published research.'
+  'Portfolio of Sarang Rajput — a third-year Computer Engineering student, developer and product builder from Maharashtra, India. Turning ambitious ideas into meaningful digital experiences through Khelyug — The Sports OS, EcoGrid AI, AgentShield, LabTrack, and published research.'
+
+const siteUrlRaw =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined)
 
 export const metadata: Metadata = {
+  ...(siteUrlRaw ? { metadataBase: new URL(siteUrlRaw) } : {}),
   title: {
     default: title,
     template: '%s — Sarang Rajput',
@@ -38,8 +45,10 @@ export const metadata: Metadata = {
     'Technology Explorer',
     'Computer Engineering',
     'Khelyug',
+    'The Sports OS',
     'EcoGrid AI',
     'AgentShield',
+    'LabTrack',
     'Sentiment Analysis on X',
     'IJARSCT',
     'Machine Learning',
