@@ -2,157 +2,182 @@ import { ArrowUp, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { CopyEmail } from '@/components/copy-email'
 import { ChapterMark } from '@/components/chapter-mark'
 import { GithubIcon, LinkedinIcon } from '@/components/icons'
-import { contact, profile } from '@/lib/portfolio-data'
+import { profile } from '@/lib/portfolio-data'
 
 export function Contact() {
   return (
     <section
       id="contact"
       data-world="contact"
-      data-header-theme="dark"
+      data-header-theme="light"
       aria-labelledby="contact-title"
-      className="world relative isolate overflow-hidden"
+      className="world contact-world relative isolate overflow-hidden"
     >
-      <div className="contact-stage pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-        <div className="contact-orbit" aria-hidden="true">
-          <span className="contact-orbit__ring contact-orbit__ring--outer" />
-          <span className="contact-orbit__ring contact-orbit__ring--inner" />
-          <span className="contact-orbit__core" />
-        </div>
+      <div className="contact-stage pointer-events-none absolute inset-0" aria-hidden="true">
+        <span className="contact-stage__horizon" />
+        <span className="contact-stage__light" />
       </div>
-      <div
-        className="bg-grain pointer-events-none absolute inset-0 opacity-[0.15] mix-blend-overlay"
-        aria-hidden="true"
-      />
 
       <div className="relative z-10">
-        <div className="shell pb-16 pt-28 md:pb-24 md:pt-36">
-          <ChapterMark index="08" label="Contact" />
+        <div className="shell pb-16 pt-28 md:pb-20 md:pt-36">
+          <ChapterMark index="08" label="The final atelier" />
 
-          <div className="mt-6 grid gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
+          <div className="contact-opening">
+            <div className="contact-opening__copy">
+              <p className="contact-kicker">A new conversation begins</p>
               <h2
                 id="contact-title"
-                className="font-display text-[clamp(2.2rem,5.4vw,5.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em]"
+                className="font-display text-[clamp(2.3rem,6.1vw,7.5rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.075em]"
               >
-                <span className="chrome-text block">Bring a</span>{' '}
-                <span className="chrome-outline block">Problem Worth</span>{' '}
-                <span className="block">
-                  <span className="chrome-text">Solving</span>
-                  <span className="text-[var(--copper-highlight)]">.</span>
-                </span>
+                Something
+                <br />
+                <span className="contact-title-metal">great</span>
+                <br />
+                starts
+                <br />
+                here<span className="contact-title-period">.</span>
               </h2>
-
-              <p className="mt-7 max-w-xl text-base leading-relaxed t-muted md:text-lg">
-                {contact.body}
+              <p className="contact-opening__statement">
+                Have an idea, an opportunity or a problem worth solving? Let&apos;s create something
+                meaningful.
               </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.16em] t-muted">
-                <span className="flex items-center gap-2">
-                  <span
-                    className="size-1.5 rounded-full bg-[var(--copper-highlight)] shadow-[0_0_12px_3px_rgba(197,138,104,0.3)]"
-                    aria-hidden="true"
-                  />
-                  Maharashtra, India
+              <div className="contact-meta">
+                <span className="contact-meta__location">
+                  <span aria-hidden="true" />
+                  {profile.location}
                 </span>
                 <span>Open to collaborations</span>
                 <span>Replies by email</span>
               </div>
             </div>
 
-            <div className="flex flex-col justify-end lg:col-span-5">
-              <div className="border-t border-[var(--world-line)]">
-                <div className="contact-method -mx-3 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--world-line)] px-3 py-5">
-                  <div className="min-w-0">
-                    <p className="eyebrow flex items-center gap-2 t-muted">
-                      <Mail className="size-3.5" aria-hidden="true" /> Email
-                    </p>
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="mt-2 block break-all font-display text-lg font-medium tracking-[-0.015em] transition-colors duration-200 hover:text-[var(--world-accent-2)] md:text-xl"
-                    >
-                      {profile.email}
-                    </a>
-                  </div>
-                  <CopyEmail email={profile.email} />
-                </div>
-
-                <div className="contact-method -mx-3 border-b border-[var(--world-line)] px-3 py-5">
-                  <p className="eyebrow flex items-center gap-2 t-muted">
-                    <Phone className="size-3.5" aria-hidden="true" /> Phone
-                  </p>
-                  <a
-                    href={profile.phoneHref}
-                    className="mt-2 block font-display text-lg font-medium tracking-[-0.015em] transition-colors duration-200 hover:text-[var(--world-accent-2)] md:text-xl"
-                  >
-                    {profile.phone}
-                  </a>
-                </div>
-
-                <div className="grid grid-cols-2 gap-px border-b border-[var(--world-line)]">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social group flex items-center justify-between gap-3 py-5 pr-4"
-                  >
-                    <span className="flex items-center gap-3">
-                      <GithubIcon className="size-4" /> GitHub
-                    </span>
-                    <ArrowUpRight
-                      className="size-4 opacity-60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social group flex items-center justify-between gap-3 border-l border-[var(--world-line)] py-5 pl-4"
-                  >
-                    <span className="flex items-center gap-3">
-                      <LinkedinIcon className="size-4" /> LinkedIn
-                    </span>
-                    <ArrowUpRight
-                      className="size-4 opacity-60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </div>
-              </div>
+            <div className="contact-sculpture" aria-hidden="true">
+              <svg
+                className="contact-sculpture__arch"
+                viewBox="0 0 640 520"
+                fill="none"
+                role="presentation"
+              >
+                <defs>
+                  <linearGradient id="atelier-ivory" x1="118" y1="102" x2="500" y2="402">
+                    <stop stopColor="#FAF9F5" />
+                    <stop offset=".28" stopColor="#D2CCC0" />
+                    <stop offset=".48" stopColor="#F7F5EF" />
+                    <stop offset=".72" stopColor="#E6E1D7" />
+                    <stop offset="1" stopColor="#B7BEC0" />
+                  </linearGradient>
+                  <linearGradient id="atelier-edge" x1="145" y1="89" x2="511" y2="432">
+                    <stop stopColor="#fff" stopOpacity=".9" />
+                    <stop offset=".5" stopColor="#B7BEC0" stopOpacity=".38" />
+                    <stop offset="1" stopColor="#B69A70" stopOpacity=".68" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M175 427C87 344 70 215 142 127 213 39 349 38 444 103c91 63 135 180 105 278-8 27-21 51-39 72"
+                  stroke="url(#atelier-ivory)"
+                  strokeWidth="62"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M175 427C87 344 70 215 142 127 213 39 349 38 444 103c91 63 135 180 105 278-8 27-21 51-39 72"
+                  stroke="url(#atelier-edge)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M180 399C120 335 104 241 143 171"
+                  stroke="#fff"
+                  strokeOpacity=".7"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M502 357c-9 28-23 51-42 70"
+                  stroke="#B69A70"
+                  strokeOpacity=".74"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="contact-sculpture__plinth" />
+              <span className="contact-sculpture__shadow" />
+              <span className="contact-sculpture__sphere">
+                <span className="contact-sculpture__sphere-sheen" />
+              </span>
+              <span className="contact-sculpture__caption">Study in reflection / 08</span>
             </div>
           </div>
-        </div>
 
-        <footer className="border-t border-[var(--world-line)]">
-          <div className="shell flex flex-col gap-4 py-7 text-[11px] uppercase tracking-[0.18em] t-muted md:flex-row md:items-center md:justify-between">
-            <p>© 2026 Sarang Rajput</p>
-            <p className="hidden text-[var(--world-fg)] opacity-75 lg:block">
-              Exhibition 01—08 · Obsidian × Liquid Chrome × Burnt Copper
-            </p>
-            <div className="flex items-center gap-5">
+          <div className="contact-details">
+            <div className="contact-details__intro">
+              <p className="eyebrow">The next step</p>
+              <p>For thoughtful work, interesting questions and meaningful collaborations.</p>
+            </div>
+
+            <div className="contact-links">
+              <div className="contact-method contact-method--email">
+                <div className="min-w-0">
+                  <p className="eyebrow flex items-center gap-2">
+                    <Mail className="size-3.5" aria-hidden="true" /> Email
+                  </p>
+                  <a href={`mailto:${profile.email}`} className="contact-method__value">
+                    {profile.email}
+                  </a>
+                </div>
+                <span className="contact-copy">
+                  <CopyEmail email={profile.email} />
+                </span>
+              </div>
+
+              <div className="contact-method contact-method--phone">
+                <p className="eyebrow flex items-center gap-2">
+                  <Phone className="size-3.5" aria-hidden="true" /> Phone
+                </p>
+                <a href={profile.phoneHref} className="contact-method__value">
+                  {profile.phone}
+                </a>
+              </div>
+
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden transition-colors hover:text-[var(--world-fg)] sm:inline"
+                className="contact-social"
               >
-                GitHub
+                <span>
+                  <GithubIcon className="size-4" /> GitHub
+                </span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden transition-colors hover:text-[var(--world-fg)] sm:inline"
+                className="contact-social"
               >
+                <span>
+                  <LinkedinIcon className="size-4" /> LinkedIn
+                </span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <footer className="contact-footer">
+          <div className="shell flex flex-col gap-4 py-7 text-[11px] uppercase tracking-[0.18em] md:flex-row md:items-center md:justify-between">
+            <p>© 2026 Sarang Rajput</p>
+            <p className="hidden lg:block">Exhibition 01—08 · Ivory Atelier × Liquid Titanium</p>
+            <div className="flex items-center gap-5">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
-              <a
-                href="#top"
-                className="inline-flex items-center gap-2 transition-colors hover:text-[var(--world-fg)]"
-              >
+              <a href="#top" className="inline-flex items-center gap-2">
                 Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
               </a>
             </div>

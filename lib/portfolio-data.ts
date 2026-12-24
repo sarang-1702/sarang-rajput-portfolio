@@ -887,7 +887,6 @@ export const milestones = [
   { period: '2024', label: 'Published Research', detail: 'IJARSCT Vol. 4, Issue 5 — Sentiment Analysis on X' },
   { period: '2024', label: 'Industry Internship', detail: 'R3 Systems India — ML Student Intern (45 days)' },
   { period: '2025', label: 'Diploma Completed', detail: 'Computer Engineering — GGSP Nashik' },
-  { period: '2025–28', label: 'B.Tech & Leadership', detail: 'KKWIEER · Health & Sports Co-Chair, Yi' },
   { period: 'v1.0.0', label: 'LabTrack Completed', detail: 'DSA evaluation platform with Judge0 & MySQL' },
   { period: 'Active', label: 'Khelyug — The Sports OS', detail: '4-module sports technology ecosystem' },
 ] as const

@@ -2,9 +2,8 @@
 
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, Award, Compass, Trophy } from 'lucide-react'
+import { ArrowUpRight, Award, Trophy } from 'lucide-react'
 import {
-  beyond,
   certifications,
   hackathons,
   milestones,
@@ -13,13 +12,12 @@ import {
 import { ChapterMark } from '@/components/chapter-mark'
 import { CountUp } from '@/components/count-up'
 
-type MilestoneGroup = 'all' | 'hackathons' | 'credentials' | 'leadership-sports'
+type MilestoneGroup = 'all' | 'hackathons' | 'credentials'
 
 const groupFilters: { id: MilestoneGroup; label: string }[] = [
   { id: 'all', label: 'All Milestones' },
   { id: 'hackathons', label: 'Hackathons & Innovation' },
   { id: 'credentials', label: 'Research & Certifications' },
-  { id: 'leadership-sports', label: 'Leadership & Sports' },
 ]
 
 export function Achievements() {
@@ -28,7 +26,6 @@ export function Achievements() {
 
   const showHackathons = group === 'all' || group === 'hackathons'
   const showCredentials = group === 'all' || group === 'credentials'
-  const showLeadershipSports = group === 'all' || group === 'leadership-sports'
 
   return (
     <section
@@ -362,76 +359,6 @@ export function Achievements() {
           </div>
         )}
 
-        {/* Category 03 — Leadership & Sports */}
-        {showLeadershipSports && (
-          <div className="mt-20">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--world-line)] pb-4">
-              <div>
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#C58A68]">
-                  Category 03
-                </p>
-                <h3 className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.025em] text-[#E8E8E3] md:text-3xl">
-                  Leadership &amp; Sports
-                </h3>
-              </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#93999A]">
-                Campus · Athletics · Cricket
-              </p>
-            </div>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-12">
-              {/* Campus Leadership Featured Plate */}
-              <div className="flex flex-col justify-between border border-[#A65E3F]/32 bg-[#111416] p-6 md:col-span-7">
-                <div>
-                  <p className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#C58A68]">
-                    <Compass className="size-3.5" aria-hidden="true" />
-                    {beyond.leadership.kind} · {beyond.leadership.org}
-                  </p>
-                  <h4 className="mt-3 font-display text-2xl font-semibold tracking-[-0.025em] text-[#E8E8E3]">
-                    {beyond.leadership.title}
-                  </h4>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#AEB4B7]">
-                    {beyond.leadership.description}
-                  </p>
-                </div>
-                <p className="mt-5 border-t border-[var(--world-line)] pt-3 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#93999A]">
-                  {beyond.association.title} — {beyond.association.org}
-                </p>
-              </div>
-
-              {/* Sports Representation Summary Plate */}
-              <div className="flex flex-col justify-between border border-[#AEB4B7]/22 bg-[#0D1012] p-6 md:col-span-5">
-                <div>
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#AEB4B7]">
-                    Sports Participation
-                  </p>
-                  <h4 className="mt-3 font-display text-xl font-semibold tracking-[-0.02em] text-[#E8E8E3]">
-                    {beyond.cricket.title}
-                  </h4>
-                  <p className="mt-1 text-xs text-[#93999A]">{beyond.cricket.org}</p>
-
-                  <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-[var(--world-line)] py-3.5">
-                    {beyond.cricket.stats.map((stat) => (
-                      <div key={stat.label}>
-                        <dt className="font-display text-2xl font-semibold leading-none text-[#C58A68]">
-                          {stat.value}
-                        </dt>
-                        <dd className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#93999A]">
-                          {stat.label}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-
-                <p className="mt-4 text-xs leading-relaxed text-[#AEB4B7]">
-                  <span className="font-semibold text-[#E8E8E3]">{beyond.athletics.title}:</span>{' '}
-                  {beyond.athletics.description}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   )
