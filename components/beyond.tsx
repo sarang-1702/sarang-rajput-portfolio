@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type PointerEvent } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -37,129 +37,163 @@ export function Beyond() {
     return () => ctx.revert()
   }, [])
 
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse' || !rootRef.current) return
+    const bounds = rootRef.current.getBoundingClientRect()
+    rootRef.current.style.setProperty('--atelier-pointer-x', `${event.clientX - bounds.left}px`)
+    rootRef.current.style.setProperty('--atelier-pointer-y', `${event.clientY - bounds.top}px`)
+  }
+
+  const handlePointerLeave = () => {
+    rootRef.current?.style.removeProperty('--atelier-pointer-x')
+    rootRef.current?.style.removeProperty('--atelier-pointer-y')
+  }
+
   return (
     <section
       ref={rootRef}
       id="beyond"
       data-world="beyond"
-      data-header-theme="dark"
+      data-header-theme="light"
       aria-labelledby="beyond-title"
-      className="world relative overflow-hidden"
+      className="world beyond-world relative overflow-hidden"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
       <div className="beyond-stage pointer-events-none absolute inset-0" aria-hidden="true" />
+      <span className="beyond-numeral" aria-hidden="true">
+        07
+      </span>
 
-      <div className="shell relative py-24 md:py-32">
-        <ChapterMark index="07" label="Beyond the screen" />
+      <div className="shell relative z-10 py-24 md:py-32">
+        <div className="beyond-heading">
+          <ChapterMark index="07" label="Beyond engineering" />
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2
-            id="beyond-title"
-            className="font-display text-[clamp(2.2rem,5.4vw,5.25rem)] font-extrabold uppercase leading-[0.93] tracking-[-0.04em] lg:col-span-7"
-          >
-            Beyond the <span className="t-accent">screen.</span>
-          </h2>
-          <p className="text-base leading-relaxed t-muted lg:col-span-4 lg:col-start-9">
-            {beyond.intro}
-          </p>
+          <div className="beyond-intro">
+            <h2
+              id="beyond-title"
+              className="font-display text-[clamp(3.1rem,8.7vw,8.6rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.075em]"
+            >
+              Beyond the
+              <br />
+              <span className="beyond-title-accent">code.</span>
+            </h2>
+            <p className="beyond-intro__copy text-base leading-relaxed md:text-lg">
+              Engineering is one dimension of the journey. Competition, collaboration and the
+              experiences beyond the screen shape the rest.
+            </p>
+          </div>
+          <div className="beyond-heading__rule" aria-hidden="true">
+            <span>Human dimension</span>
+            <span>Exhibition / 07</span>
+          </div>
         </div>
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <figure className="beyond-photo group relative lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src="/images/beyond-track.png"
-                alt="Silhouette of a sprinter exploding out of starting blocks on a track at dusk."
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="scale-[1.16] object-cover"
-                data-parallax
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#090a0b]/88 via-[#090a0b]/12 to-transparent"
-                aria-hidden="true"
-              />
-            </div>
-            <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-              <p className="eyebrow text-[var(--copper-highlight)]">{beyond.athletics.kind}</p>
-              <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.025em] text-[var(--text-primary)] md:text-3xl">
-                {beyond.athletics.title}
-              </p>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">{beyond.athletics.description}</p>
-            </figcaption>
-          </figure>
+        <section className="beyond-sports" aria-labelledby="beyond-sports-title">
+          <div className="beyond-section-heading">
+            <p className="eyebrow">Sport &amp; movement</p>
+            <h3 id="beyond-sports-title">Competition &amp; participation</h3>
+            <span className="beyond-section-heading__index" aria-hidden="true">
+              01 — 02
+            </span>
+          </div>
 
-          <div className="flex flex-col justify-center lg:col-span-7 lg:pl-4">
-            <p className="eyebrow t-accent">{beyond.leadership.kind}</p>
-            <h3 className="mt-4 font-display text-[clamp(1.9rem,3.6vw,3.4rem)] font-semibold leading-[1.03] tracking-[-0.035em]">
-              Health &amp; Sports <span className="whitespace-nowrap">Co-Chair</span>
+          <div className="beyond-sports__layout">
+            <figure className="beyond-photo beyond-photo--athletics">
+              <div className="beyond-photo__image">
+                <Image
+                  src="/images/beyond-track.webp"
+                  alt="Silhouette of a sprinter exploding out of starting blocks on a track at dusk."
+                  fill
+                  sizes="(min-width: 1024px) 34vw, 100vw"
+                  loading="lazy"
+                  decoding="async"
+                  className="object-cover"
+                  data-parallax
+                />
+                <span className="beyond-photo__light" aria-hidden="true" />
+              </div>
+              <figcaption className="beyond-photo__caption">
+                <p className="eyebrow">{beyond.athletics.kind}</p>
+                <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.035em] md:text-3xl">
+                  {beyond.athletics.title}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed">{beyond.athletics.description}</p>
+              </figcaption>
+              <span className="beyond-photo__annotation" aria-hidden="true">
+                FIELD NOTE / 01
+              </span>
+            </figure>
+
+            <article className="beyond-cricket">
+              <figure className="beyond-photo beyond-photo--cricket">
+                <div className="beyond-photo__image">
+                  <Image
+                    src="/images/beyond-cricket.webp"
+                    alt="A red leather cricket ball resting beside wooden stumps on a pitch in golden evening light."
+                    fill
+                    sizes="(min-width: 1024px) 56vw, 100vw"
+                    loading="lazy"
+                    decoding="async"
+                    className="object-cover"
+                    data-parallax
+                  />
+                  <span className="beyond-photo__light" aria-hidden="true" />
+                </div>
+                <figcaption className="beyond-cricket__caption">
+                  <p className="eyebrow">{beyond.cricket.kind}</p>
+                  <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.035em] md:text-3xl">
+                    {beyond.cricket.title}
+                  </p>
+                  <p className="mt-1 text-sm">{beyond.cricket.org}</p>
+                </figcaption>
+              </figure>
+
+              <div className="beyond-cricket__details">
+                <p className="max-w-md text-sm leading-relaxed md:text-base">
+                  {beyond.cricket.description}
+                </p>
+                <dl className="beyond-record">
+                  {beyond.cricket.stats.map((stat) => (
+                    <div className="beyond-record__item" key={stat.label}>
+                      <dt>{stat.label}</dt>
+                      <dd>{stat.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <span className="beyond-cricket__trace" aria-hidden="true" />
+            </article>
+          </div>
+        </section>
+
+        <section className="beyond-leadership" aria-labelledby="beyond-leadership-title">
+          <div className="beyond-leadership__index">
+            <span className="eyebrow">{beyond.leadership.kind}</span>
+            <span aria-hidden="true">02</span>
+          </div>
+          <div className="beyond-leadership__content">
+            <p className="beyond-leadership__org">{beyond.leadership.org}</p>
+            <h3
+              id="beyond-leadership-title"
+              className="font-display text-[clamp(2.1rem,5vw,4.6rem)] font-semibold leading-[0.96] tracking-[-0.06em]"
+            >
+              {beyond.leadership.title}
             </h3>
-            <p className="mt-3 text-lg font-medium">{beyond.leadership.org}</p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed t-muted">
-              {beyond.leadership.description}
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <p className="beyond-leadership__description">{beyond.leadership.description}</p>
+            <ul className="beyond-themes" aria-label="Areas of involvement">
               {beyond.leadership.themes.map((theme) => (
-                <li
-                  key={theme}
-                  className="border border-[var(--world-line)] px-3 py-1.5 text-xs font-medium"
-                >
-                  {theme}
-                </li>
+                <li key={theme}>{theme}</li>
               ))}
             </ul>
           </div>
-        </div>
-
-        <div className="mt-20 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-          <div className="order-2 lg:order-1 lg:col-span-6">
-            <p className="eyebrow t-accent">{beyond.cricket.kind}</p>
-            <h3 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,3.2rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
-              {beyond.cricket.title}
-            </h3>
-            <p className="mt-2 text-base font-medium">{beyond.cricket.org}</p>
-            <p className="mt-4 max-w-lg text-base leading-relaxed t-muted">
-              {beyond.cricket.description}
-            </p>
-
-            <dl className="mt-7 grid max-w-md grid-cols-2 gap-px overflow-hidden border border-[var(--world-line)] bg-[var(--world-line)]">
-              {beyond.cricket.stats.map((stat) => (
-                <div key={stat.label} className="bg-[var(--world-bg)] p-5">
-                  <dt className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] t-accent">
-                    {stat.value}
-                  </dt>
-                  <dd className="eyebrow mt-2.5 t-muted">{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="beyond-association">
+            <p className="eyebrow">{beyond.association.kind}</p>
+            <h4>{beyond.association.title}</h4>
+            <p className="beyond-association__org">{beyond.association.org}</p>
+            <p className="beyond-association__description">{beyond.association.description}</p>
           </div>
-
-          <figure className="beyond-photo group relative order-1 overflow-hidden lg:order-2 lg:col-span-6">
-            <div className="relative aspect-[16/11] overflow-hidden">
-              <Image
-                src="/images/beyond-cricket.png"
-                alt="A red leather cricket ball resting beside wooden stumps on a pitch in golden evening light."
-                fill
-                sizes="(min-width: 1024px) 48vw, 100vw"
-                className="scale-[1.16] object-cover"
-                data-parallax
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#090a0b]/62 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-            </div>
-          </figure>
-        </div>
-
-        <div className="mt-16 grid gap-4 border-t border-[var(--world-line)] pt-8 md:grid-cols-12 md:items-baseline md:gap-6">
-          <p className="eyebrow t-accent md:col-span-2">{beyond.association.kind}</p>
-          <h3 className="font-display text-xl font-semibold leading-tight tracking-[-0.02em] md:col-span-5 md:text-2xl">
-            {beyond.association.title}
-          </h3>
-          <p className="text-sm leading-relaxed t-muted md:col-span-5">
-            {beyond.association.description}
-          </p>
-        </div>
+        </section>
       </div>
     </section>
   )

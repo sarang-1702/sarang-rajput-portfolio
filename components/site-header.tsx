@@ -38,9 +38,14 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
+  const scrolledRef = useRef(false)
 
   useMotionValueEvent(scrollY, 'change', (value) => {
-    setScrolled(value > 24)
+    const next = value > 24
+    if (next !== scrolledRef.current) {
+      scrolledRef.current = next
+      setScrolled(next)
+    }
   })
 
   // Follow which chapter owns the middle band of the viewport. The header

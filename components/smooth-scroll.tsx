@@ -58,17 +58,45 @@ export function SmoothScroll() {
     }
 
     document.addEventListener('click', handleAnchorClick)
-    window.addEventListener('load', refresh)
+    if (document.readyState === 'complete') {
+      refresh()
+    } else {
+      window.addEventListener('load', refresh, { once: true })
+    }
+
+    // Pause continuous CSS animations in sections/marquees that are well off-screen.
+    const animatedTargets = Array.from(
+      document.querySelectorAll<HTMLElement>('main > section, main > .marquee'),
+    )
+    let animObserver: IntersectionObserver | null = null
+    if (!reduce && animatedTargets.length > 0 && 'IntersectionObserver' in window) {
+      animObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const el = entry.target as HTMLElement
+            if (entry.isIntersecting) {
+              delete el.dataset.animPaused
+            } else {
+              el.dataset.animPaused = 'true'
+            }
+          }
+        },
+        { rootMargin: '120px 0px', threshold: 0 },
+      )
+      animatedTargets.forEach((el) => animObserver?.observe(el))
+    }
 
     // Web fonts and the intro curtain can shift measurements for pinned scenes.
     let cancelled = false
     document.fonts?.ready.then(() => {
       if (!cancelled) ScrollTrigger.refresh()
     })
-    const settle = window.setTimeout(refresh, 2600)
+    const settle = window.setTimeout(refresh, 1750)
 
     return () => {
       cancelled = true
+      animObserver?.disconnect()
+      animatedTargets.forEach((el) => delete el.dataset.animPaused)
       document.removeEventListener('click', handleAnchorClick)
       window.removeEventListener('load', refresh)
       window.clearTimeout(settle)

@@ -39,6 +39,7 @@ const personSchema = {
   knowsAbout: [
     'Software Development',
     'Artificial Intelligence',
+    'Agentic AI Systems',
     'Machine Learning',
     'Natural Language Processing',
     'Product Engineering',
